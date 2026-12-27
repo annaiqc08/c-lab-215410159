@@ -73,6 +73,18 @@
 
 ---
 
+## 紀錄 B1
+- **關卡**:加分題 B1 curve
+- **我的 Prompt**:
+  ```
+  請先幫我檢查 `src/grade.h` 和 `tests/` 資料夾裡有沒有加分題 B1 `int curve(int score)` 的宣告或測試。如果有，請在 `src/grade.c` 最下面幫我實作 `int curve(int score)`（需 `#include <math.h>`，公式為 `(int)(sqrt(score) * 10)`）；如果 `src/grade.h` 還沒有宣告，也請一併幫我補上宣告並確認 `make test` 與 `make grade_app` 都能正常編譯通過。先不要 commit 也不要 push，讓我確認修改內容。
+  ```
+- **AI 給的程式有沒有直接能用?** 能
+- **我修改了什麼?** 無。AI 在 `src/grade.h` 新增 `curve` 宣告，在 `src/grade.c` 引入 `<math.h>` 並實作 `(int)(sqrt(score) * 10)`，並在 `Makefile` 的 `grade_app` 連結指令加上 `-lm`。
+- **我用自己的話解釋這段程式**: `curve` 使用 `sqrt(score)` 對分數開根號，再乘以 10，最後用 `(int)` 把結果轉成整數並回傳。例如分數是 25，開根號是 5，乘以 10 後回傳 50。
+
+---
+
 ## 反思題(全部完成後回答)
 1. `average()` 裡如果寫 `sum / n`,`average(7, 2)` 會得到多少?為什麼?
    - **回答**: 會得到 `3`（轉成 `double` 後為 `3.0`）。因為 `sum` 和 `n` 都是 `int`，C 語言會做整數除法，直接把小數點後的 `.5` 捨去；加上 `(double)` 轉型才會進行浮點數除法得到 `3.5`。
